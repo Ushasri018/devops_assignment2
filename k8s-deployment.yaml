@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ticket-app-deployment
+  labels:
+    app: ticket-app
+spec:
+  # Initial number of desired replica pods
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ticket-app
+  template:
+    metadata:
+      labels:
+        app: ticket-app
+    spec:
+      containers:
+      - name: ticket-app-container
+        # Placeholder for the Jenkins pipeline to replace with the actual pushed image tag
+        image: DOCKER_IMAGE_TAG_PLACEHOLDER
+        # Ensures Kubernetes pulls the new image every time
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 3000
+        # Define resource requests/limits (Best practice)
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"

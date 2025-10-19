@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ticket-app-service
+spec:
+  # The type of service defines how it's exposed:
+  # - LoadBalancer: (for cloud providers, e.g., AWS, GCP)
+  # - NodePort: Exposes on a port on each node (good for local/on-prem K8s like Minikube)
+  # - ClusterIP: Only reachable within the cluster
+  type: NodePort
+  selector:
+    app: ticket-app
+  ports:
+    - protocol: TCP
+      port: 80       # Port the service exposes
+      targetPort: 3000 # Port the container is listening on (from Dockerfile)
+      nodePort: 30007 # Specific port on the node (must be 30000-32767)
